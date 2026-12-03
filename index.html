@@ -29,13 +29,30 @@
 .message-fields textarea{resize:vertical;min-height:8rem}.message-form button{margin-top:1rem}
 @media(max-width:600px){.message-fields{grid-template-columns:1fr}.message-form button{width:100%}}
 @media print{.message-form{display:none}}
+/* Section markers echo the colors in the technical map. */
+#toolkit, #about { --section-color: var(--blue); }
+#experiments { --section-color: var(--orange); }
+#research { --section-color: var(--purple); }
+.section-heading h2::after, .contact-section h2::after {
+  content: ""; display: block; width: 4.25rem; height: 4px; margin-top: .28em;
+  border-radius: 4px; background: linear-gradient(90deg, var(--section-color,var(--accent)) 70%, transparent);
+  transform-origin: left;
+}
+@keyframes section-stroke { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  html[data-motion="on"] .section-heading.scroll-enter h2::after,
+  html[data-motion="on"] .contact-section h2.scroll-enter::after {
+    animation: section-stroke 680ms 100ms ease-out backwards;
+  }
+  html[data-motion="on"] .hero-copy h1 { animation: portfolio-rise 820ms cubic-bezier(.2,.75,.25,1) backwards; }
+}
 @keyframes portfolio-rise {
-  from { opacity: 0; translate: 0 24px; }
+  from { opacity: 0; translate: 0 54px; }
   to { opacity: 1; translate: 0 0; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
   html[data-motion="on"] .scroll-enter:not(:focus-within) {
-    animation: portfolio-rise 540ms cubic-bezier(.18,.73,.23,1) var(--entrance-delay, 0ms) backwards;
+    animation: portfolio-rise 850ms cubic-bezier(.18,.73,.23,1) var(--entrance-delay, 0ms) backwards;
   }
 }
 </style>
@@ -194,7 +211,7 @@ get('sort-step').onclick=()=>{stop();step()};sortRun.onclick=()=>{if(timer!==nul
       const row = Math.round(entry.boundingClientRect.top);
       const index = rows.get(row) || 0;
       rows.set(row, index + 1);
-      el.style.setProperty('--entrance-delay', Math.min(index, 3) * 65 + 'ms');
+      el.style.setProperty('--entrance-delay', Math.min(index, 3) * 105 + 'ms');
       el.classList.add('scroll-enter');
       const finish = event => {
         if (event.target !== el || event.animationName !== 'portfolio-rise') return;
@@ -205,9 +222,9 @@ get('sort-step').onclick=()=>{stop();step()};sortRun.onclick=()=>{if(timer!==nul
       el.addEventListener('animationend', finish);
       el.addEventListener('animationcancel', finish);
     }
-  });
+  }, { rootMargin: '0px 0px -8% 0px' });
   for (const el of targets) {
-    if (el.getBoundingClientRect().top >= innerHeight) observer.observe(el);
+    if (el.getBoundingClientRect().top >= innerHeight * .92) observer.observe(el);
   }
 })();
 </script>
