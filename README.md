@@ -1,27 +1,34 @@
-# Junaeed Ahmed — Portfolio
+# SlideSense
 
-Static personal website, built with HTML, CSS, JavaScript and SVG.
+Automated microscopy, local image analysis and specialist review.
 
-## Local preview
+SlideSense is an independent medical technology R&D initiative in Bangladesh. The proposed platform combines prepared-slide handling, barcode identification, optical acquisition, on-device computer vision and offline-first records for specialist review.
 
-Open `index.html` or run `python3 -m http.server 8000` in this folder.
+The intended commercial model is institutional hardware sales with recurring software and support services. This repository website describes the project, not a validated medical device. Instrument imagery is concept artwork; clinical use requires engineering, clinical and regulatory validation.
+
+## Team
+
+- **Junaeed Ahmed** — Inventor, Project Leader, Lead Developer and Repository Owner
+- **Md. Minhajul Islam Rifat** — Mobile & Desktop Application Developer
+- **Mahi Ibne Alif Islam** — Data & Database System Developer
+- **Mubtasim Mukit Leon** — Veterinary Advisor & Research Contributor
+
+## Website
+
+https://junaeed365.github.io/SlideSense/
+
+Copy all files in this package to the existing repository root, keeping the existing LICENSE and any unrelated project files. GitHub Pages: Settings → Pages → Deploy from a branch → main / (root). No build or dependencies required. Preview locally with `python3 -m http.server 8000`.
 
 ## Configuration
 
-Edit `config.js` to set public contact links, GitHub username and featured projects.
-The public repository directory reads GitHub's public REST API without a token.
-Never include credentials, unpublished research or private data in public assets.
+Edit `config.js` to change the repository, portfolio, license and contact URLs, supply a YouTube video URL/ID, or add actual team photographs. Optional empty fields are supported. The website has static fallback links and remains readable if the configuration script is missing or invalid. Video is loaded only after clicking Play. For photos, use local relative paths or HTTPS URLs.
 
-## Publishing
+## Appearance and motion
 
-Deploy from the repository's default branch and root folder using GitHub Pages.
-The intended repository name is `<username>.github.io`.
+The header offers Clinical Light, Graphite Black and Blue-Violet. Theme preferences are saved in the browser. The blurred photographic backdrop and the full-width photographic section are linked to scroll position; they are not looping decorative animations. The workflow uses four selectable explanatory plates, not animated connectors. Motion can be disabled using the workflow control, and the site respects reduced-motion preferences.
 
-## Structure
+All assets are included locally. `assets/optical-field.svg` is a reusable explanatory drawing, not a mechanical blueprint or a real biological sample. Product imagery is concept artwork. The existing LICENSE is not included or modified.
 
-- `index.html`: content, semantic structure and inline illustrations
-- `style.css`: responsive layouts, theme, animation and print styles
-- `app.js`: interactive workflows, skills, command interface and browser tools
-- `config.js`: public profile and project settings
-- `assets/`: SVG illustrations
-- `.nojekyll`: static site publishing
+## Updating from an older release
+
+Replace `index.html`, `README.md`, `config.js` and the matching files inside `assets/`. Keep any unrelated project files and your existing LICENSE. `assets/process.svg` is obsolete and may be removed. If you have since added a video or team photos, copy those values into the new `config.js` before committing. Hard refresh after GitHub Pages deploys.
