@@ -25,7 +25,7 @@ Edit `config.js` to change the repository, portfolio, license and contact URLs, 
 
 ## Appearance and motion
 
-The header offers Clinical Light, Graphite Black and Blue-Violet. Theme preferences are saved in the browser. The blurred photographic backdrop and the full-width photographic section are linked to scroll position; they are not looping decorative animations. The workflow uses four selectable explanatory plates, not animated connectors. Motion can be disabled using the workflow control, and the site respects reduced-motion preferences.
+The header offers Clinical Light, Graphite Black and Blue-Violet. Theme preferences are saved in the browser. The blurred photographic backdrop combines a continuous 16-second alternating camera drift, a slow moving light wash, and independent scroll-linked parallax. The full-width photographic section also responds to scrolling. All three themes have separately tuned contrast. The workflow uses four selectable explanatory plates, not animated connectors. Motion can be paused or resumed using the header or workflow control, and the site respects reduced-motion preferences.
 
 All assets are included locally. `assets/optical-field.svg` is a reusable explanatory drawing, not a mechanical blueprint or a real biological sample. Product imagery is concept artwork. The existing LICENSE is not included or modified.
 
