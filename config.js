@@ -1,8 +1,8 @@
 /* Public configuration. Never put tokens, passwords or confidential research here. */
 window.PORTFOLIO = {
-  github: "junaeed365-png", // Your GitHub username. Auto-detected on your username.github.io domain.
+  github: "junaeed365", // Your GitHub username. Auto-detected on your username.github.io domain.
   linkedin: "", // Full https://www.linkedin.com/in/... URL
-  email: "", // Public contact email only
+  email: "junaeed365@gmail.com", // Public contact email only
   huggingface: "",
   website: "", // Other public website, if any
   x: "",
