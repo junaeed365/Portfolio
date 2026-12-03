@@ -29,6 +29,15 @@
 .message-fields textarea{resize:vertical;min-height:8rem}.message-form button{margin-top:1rem}
 @media(max-width:600px){.message-fields{grid-template-columns:1fr}.message-form button{width:100%}}
 @media print{.message-form{display:none}}
+@keyframes portfolio-rise {
+  from { opacity: 0; translate: 0 24px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  html[data-motion="on"] .scroll-enter:not(:focus-within) {
+    animation: portfolio-rise 540ms cubic-bezier(.18,.73,.23,1) var(--entrance-delay, 0ms) backwards;
+  }
+}
 </style>
 </head>
 <body>
@@ -164,5 +173,42 @@ function step(){if(pos<frames.length-1){pos++;renderSort();}}
 get('sort-step').onclick=()=>{stop();step()};sortRun.onclick=()=>{if(timer!==null){stop();return}if(pos===frames.length-1){pos=0;renderSort()}if(root.dataset.motion==='off'||motionQuery.matches){pos=frames.length-1;renderSort();return}sortRun.textContent='Pause';timer=setInterval(()=>{if(root.dataset.motion==='off'||motionQuery.matches){stop();return}step()},145)};get('sort-shuffle').onclick=()=>{stop();initial=Array.from({length:10},()=>15+Math.floor(Math.random()*80));plan();sortRun.textContent='Run'};get('sort-algo').onchange=()=>{stop();plan();sortRun.textContent='Run'};plan();
 })();
 
+</script>
+<script>
+(() => {
+  if (!('IntersectionObserver' in window)) return;
+  const targets = document.querySelectorAll([
+    '.section-heading', '.work-card', '.repo-card', '.tool-layout', '.lab-shell',
+    '.experiment', '.research-grid > *', '.about-grid > *', '.education-history h3',
+    '.education-history li', '#contact > h2', '#contact > p', '#contact > .actions',
+    '#contact-links', '.message-form'
+  ].join(','));
+  const observer = new IntersectionObserver(entries => {
+    const rows = new Map();
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const el = entry.target;
+      observer.unobserve(el);
+      if (document.documentElement.dataset.motion !== 'on' ||
+          matchMedia('(prefers-reduced-motion: reduce)').matches) continue;
+      const row = Math.round(entry.boundingClientRect.top);
+      const index = rows.get(row) || 0;
+      rows.set(row, index + 1);
+      el.style.setProperty('--entrance-delay', Math.min(index, 3) * 65 + 'ms');
+      el.classList.add('scroll-enter');
+      const finish = event => {
+        if (event.target !== el || event.animationName !== 'portfolio-rise') return;
+        el.classList.remove('scroll-enter');
+        el.removeEventListener('animationend', finish);
+        el.removeEventListener('animationcancel', finish);
+      };
+      el.addEventListener('animationend', finish);
+      el.addEventListener('animationcancel', finish);
+    }
+  });
+  for (const el of targets) {
+    if (el.getBoundingClientRect().top >= innerHeight) observer.observe(el);
+  }
+})();
 </script>
 </body></html>
